@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { CTAButton } from "@/components/CTAButton";
 import { LocalBusinessJsonLd } from "@/components/JsonLd";
 import { ProfessionalServiceJsonLd } from "@/components/JsonLd";
@@ -39,7 +40,6 @@ const howItWorks = [
   },
 ];
 
-// Placeholder testimonials – replace with real quotes, names, roles
 const testimonials = [
   {
     quote:
@@ -60,35 +60,57 @@ export default function Home() {
     <div className="min-h-screen">
       <LocalBusinessJsonLd />
       <ProfessionalServiceJsonLd />
+
       {/* Hero */}
       <section
         className="page-section relative py-16 sm:py-24 overflow-hidden"
         aria-labelledby="hero-heading"
       >
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary-50/40 via-transparent to-transparent" aria-hidden />
-        <h1
-          id="hero-heading"
-          className="page-title"
-        >
-          Bookkeeping that frees you to run your business
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-stone-600">
-          Clean books, clear reports, and tax-ready records—so you can focus on
-          growth. 100% satisfaction in month one or you don&apos;t pay.
-        </p>
-        <div className="mt-8 flex items-center gap-4">
-          <CTAButton>Book a Free Consultation</CTAButton>
-          <span className="text-sm text-stone-500">No obligation</span>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary-50/60 via-transparent to-transparent" aria-hidden />
+        <div className="flex flex-col-reverse sm:flex-row items-center gap-10">
+          {/* Text */}
+          <div className="flex-1">
+            <h1
+              id="hero-heading"
+              className="page-title"
+            >
+              Bookkeeping that frees you to run your business
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg text-stone-600">
+              Clean books, clear reports, and tax-ready records—so you can focus on
+              growth. 100% satisfaction in month one or you don&apos;t pay.
+            </p>
+            <div className="mt-8 flex items-center gap-4">
+              <CTAButton>Book a Free Consultation</CTAButton>
+              <span className="text-sm text-stone-500">No obligation</span>
+            </div>
+          </div>
+          {/* Headshot */}
+          <div className="shrink-0 flex flex-col items-center gap-3">
+            <div className="relative h-56 w-56 sm:h-72 sm:w-72 rounded-2xl overflow-hidden shadow-lg ring-4 ring-primary-100">
+              <Image
+                src="/images/tyrus-burton.png"
+                alt="Tyrus Burton, Magnolia Advisory Group"
+                fill
+                className="object-cover object-top"
+                priority
+              />
+            </div>
+            <div className="text-center">
+              <p className="text-sm font-semibold text-stone-800">Mississippi State Accounting Senior</p>
+              <p className="text-sm font-medium text-primary-700">Hail State</p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Social proof bar */}
       <section
-        className="border-y border-stone-200/80 bg-white/60 py-6"
+        className="border-y border-stone-300/80 bg-white/80 py-6"
         aria-label="Social proof"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-sm font-medium text-stone-600">
+          <p className="text-center text-sm font-semibold text-stone-700 tracking-wide uppercase">
             Trusted by small business owners and entrepreneurs
           </p>
         </div>
@@ -112,7 +134,7 @@ export default function Home() {
           {servicesSnapshot.map((service) => (
             <article
               key={service.title}
-              className="card p-6"
+              className="card p-6 border border-stone-200 shadow-sm hover:shadow-md transition-shadow"
             >
               <h3 className="font-serif text-lg font-semibold text-stone-900">
                 {service.title}
@@ -123,7 +145,7 @@ export default function Home() {
               <div className="mt-4">
                 <Link
                   href={service.href}
-                  className="text-sm font-medium text-primary-600 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 rounded"
+                  className="text-sm font-semibold text-primary-700 hover:text-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 rounded"
                 >
                   Learn more →
                 </Link>
@@ -138,7 +160,7 @@ export default function Home() {
 
       {/* How it works */}
       <section
-        className="border-t border-stone-200/80 bg-white/50 page-section"
+        className="border-t border-stone-200/80 bg-stone-50 page-section"
         aria-labelledby="how-heading"
       >
         <div className="max-w-6xl">
@@ -155,7 +177,7 @@ export default function Home() {
             {howItWorks.map((item) => (
               <div key={item.step} className="flex gap-4">
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-600 text-sm font-bold text-white shadow-soft"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-700 text-sm font-bold text-white shadow-md"
                   aria-hidden
                 >
                   {item.step}
@@ -192,12 +214,12 @@ export default function Home() {
           {testimonials.map((t, i) => (
             <blockquote
               key={i}
-              className="card-accent p-6"
+              className="card-accent p-6 border-l-4 border-primary-600 bg-primary-50/40"
             >
               <p className="text-stone-700">&ldquo;{t.quote}&rdquo;</p>
               <footer className="mt-4">
                 <cite className="not-italic">
-                  <span className="font-medium text-stone-900">{t.name}</span>
+                  <span className="font-semibold text-stone-900">{t.name}</span>
                   <span className="text-stone-500"> — {t.role}</span>
                 </cite>
               </footer>
@@ -211,7 +233,7 @@ export default function Home() {
 
       {/* Final CTA */}
       <section
-        className="border-t border-stone-200/80 bg-primary-600 page-section"
+        className="border-t border-stone-200/80 bg-primary-700 page-section"
         aria-labelledby="final-cta-heading"
       >
         <div className="mx-auto max-w-3xl text-center">
@@ -227,8 +249,10 @@ export default function Home() {
           </p>
           <div className="mt-8">
             <Link
-              href="/book"
-              className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-primary-600 shadow-soft hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-600 transition-colors"
+              href="https://calendly.com/tyrus-burton7/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-primary-700 shadow-md hover:bg-stone-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-700 transition-colors"
               aria-label="Book a free consultation"
             >
               Book a Free Consultation

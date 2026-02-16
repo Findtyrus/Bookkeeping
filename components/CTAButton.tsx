@@ -9,7 +9,7 @@ interface CTAButtonProps {
 }
 
 export function CTAButton({
-  href = "/book",
+  href = "https://calendly.com/tyrus-burton7/30min",
   children,
   variant = "primary",
   className = "",

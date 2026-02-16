@@ -3,25 +3,64 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fafaf8;
+  --foreground: #1c1917;
+  --muted: #78716c;
+  --primary-50: #f0fdfa;
+  --primary-100: #ccfbf1;
+  --primary-500: #0d9488;
+  --primary-600: #0f766e;
+  --primary-700: #115e59;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .page-title {
+    @apply font-serif text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl;
+  }
+  .section-title {
+    @apply font-serif text-2xl font-bold text-stone-900 sm:text-3xl;
+  }
+  .page-section {
+    @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16;
+  }
+  .card {
+    @apply rounded-2xl border border-stone-200/80 bg-white shadow-sm shadow-stone-200/50 transition-shadow hover:shadow-md hover:shadow-stone-200/60;
+  }
+  .card-accent {
+    @apply rounded-2xl border-l-4 border-primary-600 border-stone-200/80 bg-white shadow-sm shadow-stone-200/50;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
   }
 }
